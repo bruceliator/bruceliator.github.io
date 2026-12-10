@@ -1,12 +1,43 @@
 ---
 layout: default
-title: Bолонтерське об'єднання <br> "Lastivka"
-navigation_text: Про нас
-navigation_link: contacts
+title: Маскувальні сітки для ЗСУ
+body_class: page-home
 ---
-<div class="container">
-  <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
-  {%- for color in site.data.palette -%}
-    {% include net_color.html color=color index=forloop.index %}
-  {%- endfor -%}
+<section class="hero">
+  <div class="wrap">
+    <h1 class="hero__title">Маскувальні сітки для ЗСУ</h1>
+    <p class="hero__lead">Плетемо з якісних матеріалів і передаємо <b>безкоштовно</b>. Оберіть колір під вашу місцевість — і напишіть нам.</p>
+    <p class="hero__stats" data-stats>
+      <span class="stat"><b data-stat="nets">0</b><span>сіток сплетено</span></span>
+      <span class="stat"><b data-stat="area">0</b><span>м² маскування</span></span>
+    </p>
+  </div>
+</section>
+
+<section class="catalog wrap" aria-labelledby="catalog-title">
+  <h2 id="catalog-title" class="section-title">Кольори сіток</h2>
+  <p class="section-lead">Натисніть на колір, щоб переглянути всі фото.</p>
+  <ul class="catalog__grid">
+    {%- for color in site.data.palette %}
+      {%- assign eager = false -%}
+      {%- if forloop.index <= 4 -%}{%- assign eager = true -%}{%- endif -%}
+      {% include net_card.html color=color eager=eager %}
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="order wrap" id="order" aria-labelledby="order-title">
+  <div class="order__card">
+    <h2 id="order-title" class="section-title">Як замовити</h2>
+    <p>Напишіть або зателефонуйте Тетяні Миколенко та вкажіть колір і розмір сітки.</p>
+    <a class="order__phone" href="tel:+380971277667">+38 (097) 127-76-67</a>
+    <p class="order__hint">Viber, Signal, Telegram, WhatsApp:</p>
+    {% include messenger_links.html %}
+    <p class="order__note">Сітки передаємо <b>безкоштовно</b>. Для продажу не виготовляємо.</p>
+  </div>
+</section>
+
+<div class="order-bar" aria-label="Замовити сітку">
+  <span class="order-bar__label">Замовити<br>сітку:</span>
+  {% include messenger_links.html %}
 </div>

@@ -1,0 +1,122 @@
+// Design tokens, typography and shared building blocks.
+// System fonts on purpose: nothing to download on mobile internet.
+
+:root {
+  --c-ink: #1d231c;          // headings
+  --c-text: #353d33;         // body text
+  --c-muted: #5d6759;        // secondary text (4.5:1+ on --c-bg)
+  --c-bg: #f4f3ee;           // page background
+  --c-surface: #ffffff;      // cards
+  --c-line: #e0ded3;
+  --c-olive-900: #1f281d;    // top bar, hero
+  --c-olive-800: #2b3627;
+  --c-olive-200: #cdd5c6;    // text on olive
+  --c-accent: #f2c12e;       // calls to action
+  --c-red: #c0392b;          // "не виготовляємо"
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(20, 30, 15, .06), 0 4px 14px rgba(20, 30, 15, .08);
+  --shadow-hover: 0 2px 4px rgba(20, 30, 15, .08), 0 10px 24px rgba(20, 30, 15, .14);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font: 16px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { color: var(--c-ink); line-height: 1.2; }
+
+a { color: #2f5f9e; }
+a:hover { text-decoration: none; }
+
+img { max-width: 100%; }
+
+ul, li { margin: 0; padding: 0; list-style: none; }
+
+:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+
+#skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: .5rem 1rem;
+  border-radius: 8px;
+  background: var(--c-accent);
+  color: var(--c-ink);
+  font-weight: 700;
+
+  &:focus { top: .5rem; }
+}
+
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+
+  @media (min-width: 760px) { padding: 0 1.5rem; }
+}
+
+.section-title {
+  margin: 0 0 .25rem;
+  font-size: clamp(1.3rem, 4vw, 1.75rem);
+  font-weight: 800;
+}
+
+.section-lead {
+  margin: 0 0 1rem;
+  color: var(--c-muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .6rem 1.1rem;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn--accent {
+  background: var(--c-accent);
+  color: var(--c-ink);
+
+  &:hover { background: #ffd24d; }
+}
+
+// Messenger and social icons (_includes/messenger_links.html, social_media.html).
+.sl-img-link {
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  margin: 5px;
+
+  &:hover { text-decoration: none; transform: scale(1.06); }
+  svg { width: 100%; height: 100%; display: block; }
+}
+
+.whatsapp-ico {
+  padding: 3px;
+  border-radius: 50%;
+  background-color: #4dc247;
+  fill: white;
+}
+
+// Small helpers used in page content.
+.text-align-center { text-align: center !important; }
+.text-bold, .bold { font-weight: 700 !important; }
+.no-break { white-space: nowrap; }
+.phone { font-weight: 700; white-space: nowrap; }

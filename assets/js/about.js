@@ -2,8 +2,13 @@
 ---
 window.addEventListener("load", () => {
   {% include_relative /pages/about/copy_text.js %}
-  {% include_relative /pages/about/gsheets_info.js %}
-  {% include_relative /shared/burger_menu.js %}
+  {% include_relative /shared/stats.js %}
+
+  // How long we've been weaving (since 3 Dec 2022).
+  const monthsElement = document.getElementById('months');
+  if (monthsElement) {
+    monthsElement.textContent = Math.floor((new Date() - new Date('2022-12-03')) / (1000 * 60 * 60 * 24 * 30.44));
+  }
 
   let splide = new Splide('.splide', {
     perPage    : 3,
