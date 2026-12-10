@@ -1,12 +1,166 @@
 ---
 ---
-// The site's only stylesheet (the Cayman theme's style.css is no longer used).
-@import "normalize";
 @import "variables";
-@import "base";
-@import "layout";
-@import "home";
-@import "about";
+@import "burger-menu";
 @import "button-with-icons";
-@import "splide";
+@import "main-gallery";
+@import "scroll-to-top-button";
 @import "lightbox";
+@import "splide";
+@import "discontinued";
+
+$big-fallback: 1.4rem;
+$big-size: 1.4rem;
+$small-fallback: 1rem;
+$small-size: 1rem;
+
+@mixin big-beat() {
+  font-size: $big-fallback; /* fallback */
+  font-size: $big-size;
+}
+
+@mixin small-beat() {
+  font-size: $small-fallback; /* fallback */
+  font-size: $small-size;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+.color-details {
+  color: #606c71;
+  font-size: 0.65em;
+  font-weight: bold;
+  display: block;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.no-break {
+  white-space: nowrap;
+}
+
+.container.about p {
+  text-align: center;
+}
+
+.project-name a { color: white; }
+.project-name a:hover, .phone:hover { text-decoration: none; }
+.phone {
+  font-weight: bold;
+  white-space: nowrap;
+}
+.logo img {
+  width: 200px;
+  border-radius: 100%;
+  aspect-ratio: 1/1 auto;
+}
+
+h2.project-tagline {
+  text-align: center;
+  font-weight: bold;
+  color: #606c71;
+  font-size: 1rem;
+}
+
+.text-align-center { text-align: center !important; }
+.text-bold { font-weight: bold !important; }
+
+ul {
+  margin:0;
+  padding: 0;
+  text-indent: 0;
+  list-style-type: none;
+}
+li {
+  margin:0;
+  padding: 0;
+  text-indent: 0;
+  list-style-type: none;
+}
+
+.btn {
+  color: gold;
+}
+
+dl.bank-details dd {
+  margin: 0 0 1em;
+}
+
+dl.bank-details dt {
+  margin: 0 0 0.2em;
+  text-align: center;
+}
+
+dl.bank-details .btn {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  display: block;
+}
+
+/*Social media links*/
+.sl-img-link {
+  height: 44px;
+  width: 44px;
+  display: inline-block;
+  margin: 5px;
+  background-repeat: no-repeat;
+}
+
+.whatsapp-ico {
+  fill: white;
+  padding: 3px;
+  background-color: #4dc247;
+  border-radius: 50%;
+}
+
+.sl-img-link:hover { text-decoration: none; }
+/*Social media links*/
+
+.numbers-block {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: 1fr 1fr;
+  margin-block: 2rem;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.heart-beat {
+  position: relative;
+  width: 1rem;
+  height: 10px;
+  display: inline-block;
+
+  &::before {
+    content: "❤️";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    animation: beat 1s infinite;
+  }
+}
+
+@keyframes beat {
+  0% {
+    @include small-beat();
+  }
+  40% {
+    @include big-beat();
+  }
+  60% {
+    @include small-beat();
+  }
+  80% {
+    @include big-beat();
+  }
+  100% {
+    @include small-beat();
+  }
+}
+
