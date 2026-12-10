@@ -1,0 +1,50 @@
+// Net colors we no longer make (palette entries with `discontinued: true`):
+// badge next to the name, muted grey photos and a "stamp" over the main photo.
+
+$discontinued-red: #c0392b;
+
+.net-color__title { text-align: center; }
+.net-color__gallery { position: relative; }
+
+.discontinued-badge {
+  display: inline-block;
+  margin-left: .4em;
+  padding: .25em .8em;
+  border-radius: 999px;
+  background: $discontinued-red;
+  color: #fff;
+  font-size: .55em;
+  font-weight: 700;
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.net-color--discontinued {
+  .net-color__title { color: #8a9296; }
+
+  .main-carousel,
+  .splide-thumb {
+    filter: grayscale(1);
+    opacity: .5;
+  }
+}
+
+.discontinued-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  padding: .3em .8em;
+  border: 4px solid $discontinued-red;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .85);
+  color: $discontinued-red;
+  font-size: clamp(1.2rem, 5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none; // clicks still open the lightbox
+}

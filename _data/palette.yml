@@ -24,12 +24,16 @@
   name: Графіт/Гірчиця
 - id: white_multicam
   name: Білий мультикам
+  discontinued: true
 - id: white_multicam_grafit_branches
   name: Білий мультикам/графіт гілочками
+  discontinued: true
 - id: white_multicam_grafit_75_25
   name: Білий мультикам/графіт в пропорції 75/25
+  discontinued: true
 - id: white_multicam_grafit_50_50
   name: Білий мультикам/графіт в пропорції 50/50
+  discontinued: true
 #- id: nefrit_koyot
 #  name: Нефрит/Койот
 
