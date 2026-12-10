@@ -7,10 +7,9 @@
 // ║  npx gulp --delete-original  – process nets + awards, delete src ║
 // ║  npx gulp resize-nets        – nets only                         ║
 // ║  npx gulp resize-awards      – awards only                       ║
-// ║  npx gulp cards              – backfill missing net card images  ║
 // ║                                                                  ║
 // ║  SOURCE LAYOUT                                                   ║
-// ║  src/nets/<color>/<files>  →  assets/images/nets/big|small|card/ ║
+// ║  src/nets/<color>/<files>  →  assets/images/nets/big|small/      ║
 // ║  src/awards/<files>        →  assets/images/awards/big|small/    ║
 // ║                                                                  ║
 // ║  Output files are auto-numbered (next after highest in dest).    ║
@@ -41,8 +40,6 @@ const imageTypes = {
     sizes: [
       { name: 'big', width: 1280 },
       { name: 'small', width: 800 },
-      // Catalog card covers (half a phone screen wide), so phones don't download 800px photos for them.
-      { name: 'card', width: 480, webpOptions: { quality: 72 } },
     ],
   },
   awards: {
@@ -112,7 +109,7 @@ const buildFormats = (type, numberMap) =>
     name: size.name,
     width: size.width,
     format: 'webp',
-    webpOptions: { ...webpOptions, ...size.webpOptions },
+    webpOptions,
     rename: (file) => {
       // Reconstruct the absolute source path from the parsed rename file object.
       const srcPath = path.join(file.dirname, file.basename + file.extname);
@@ -154,31 +151,6 @@ const deleteSourceFiles = (type) => {
 
 gulp.task('resize-nets', makeTask(imageTypes.nets));
 gulp.task('resize-awards', makeTask(imageTypes.awards));
-
-// One-off backfill: create missing nets/card/<color>/<n>.webp from the existing big images.
-// New images get card images from the regular resize task.
-gulp.task('cards', async () => {
-  const sharp = require(require.resolve('sharp', { paths: [require.resolve('gulp-sharp-responsive')] }));
-  const card = imageTypes.nets.sizes.find((s) => s.name === 'card');
-  const bigRoot = path.join(imageTypes.nets.dest, 'big');
-  let created = 0;
-  for (const color of fs.readdirSync(bigRoot)) {
-    const bigDir = path.join(bigRoot, color);
-    if (!fs.statSync(bigDir).isDirectory()) continue;
-    const cardDir = path.join(imageTypes.nets.dest, card.name, color);
-    fs.mkdirSync(cardDir, { recursive: true });
-    for (const f of fs.readdirSync(bigDir).filter((f) => f.endsWith('.webp'))) {
-      const out = path.join(cardDir, f);
-      if (fs.existsSync(out)) continue;
-      await sharp(path.join(bigDir, f))
-        .resize({ width: card.width })
-        .webp({ ...webpOptions, ...card.webpOptions })
-        .toFile(out);
-      created++;
-    }
-  }
-  console.log(`Created ${created} card images`);
-});
 
 gulp.task('delete-originals', (done) => {
   Object.values(imageTypes).forEach((type) => deleteSourceFiles(type));
