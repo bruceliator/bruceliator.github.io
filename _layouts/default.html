@@ -43,7 +43,7 @@
             </span>
         </a>
         <nav class="topbar__nav" aria-label="Меню">
-            <a href="/" class="topbar__link topbar__link--wide"{% if page.url == "/" %} aria-current="page"{% endif %}>Кольори сіток</a>
+            <a href="/" class="topbar__link"{% if page.url == "/" %} aria-current="page"{% endif %}><span>Кольори<span class="topbar__link-more"> сіток</span></span></a>
             <a href="/contacts/" class="topbar__link"{% if page.url == "/contacts/" %} aria-current="page"{% endif %}>Про нас</a>
             <a href="/contacts/#bank-details" class="topbar__link">Допомогти</a>
             <a href="/#order" class="btn btn--accent topbar__order">Замовити</a>

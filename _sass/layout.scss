@@ -40,6 +40,9 @@
   display: flex;
   flex-direction: column;
   line-height: 1.1;
+
+  // Narrow phones: logo only, so all three menu links fit.
+  @media (max-width: 439px) { display: none; }
 }
 
 .brand__name {
@@ -51,8 +54,9 @@
 .brand__tagline {
   font-size: .72rem;
   color: var(--c-olive-200);
+  white-space: nowrap;
 
-  @media (max-width: 480px) { display: none; }
+  @media (max-width: 759px) { display: none; }
 }
 
 .topbar__nav {
@@ -71,17 +75,20 @@
   font-size: .95rem;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 
   &:hover { background: rgba(255, 255, 255, .08); }
   &[aria-current="page"] { color: var(--c-accent); }
+
+  @media (max-width: 374px) { padding: 0 .35rem; font-size: .85rem; }
 }
 
-// Phones: brand + "Про нас" + "Допомогти"; ordering is in the bottom bar.
-.topbar__link--wide,
+// Phones: "Кольори" / "Про нас" / "Допомогти" on every page; ordering is in the bottom bar.
+.topbar__link-more,
 .topbar__order { display: none !important; }
 
 @media (min-width: 760px) {
-  .topbar__link--wide { display: inline-flex !important; }
+  .topbar__link-more { display: inline !important; }
   .topbar__order { display: inline-flex !important; margin-left: .5rem; }
 }
 
