@@ -1,0 +1,47 @@
+// "Про нас" page.
+
+.prose {
+  max-width: 46rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+
+  p { margin: 0 0 1rem; }
+  h2 { margin: 2rem 0 1rem; font-size: clamp(1.3rem, 4vw, 1.6rem); }
+}
+
+.about .messenger-wrap { margin: 0 0 1.5rem; }
+
+dl.bank-details {
+  margin: 0 0 1.5rem;
+
+  dt { margin: 0 0 .3em; font-weight: 700; text-align: center; }
+  dd { margin: 0 0 1em; }
+
+  .btn {
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+.heart-beat {
+  position: relative;
+  display: inline-block;
+  width: 1rem;
+  height: 10px;
+
+  &::before {
+    content: "❤️";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: beat 1s infinite;
+  }
+}
+
+@keyframes beat {
+  0%, 60%, 100% { font-size: 1rem; }
+  40%, 80% { font-size: 1.4rem; }
+}
