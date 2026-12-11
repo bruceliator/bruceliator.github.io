@@ -1,6 +1,20 @@
 // Splide carousel ("Захисники дякують" on the "Про нас" page).
 .splide.splide.awards { padding-top: 1em; }
 
+// Until the carousel starts (when it nears the screen) keep its future height,
+// so the page doesn't jump. Same heights as in assets/js/about.js.
+.splide.awards:not(.is-initialized) {
+  min-height: calc(20vw + 4em); // + top padding and pagination dots
+
+  @media (max-width: 990px) { min-height: calc(30vw + 4em); }
+  @media (max-width: 767px) { min-height: calc(50vw + 4em); }
+}
+
+.splide__spinner {
+  border-color: $splide-navigation-color;
+  border-left-color: transparent;
+}
+
 .splide__arrow {
   width: 2em;
   height: 2em;
