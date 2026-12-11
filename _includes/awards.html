@@ -1,32 +1,21 @@
 <h2 class="text-align-center text-bold">Захисники дякують</h2>
-<section class="splide awards" aria-label="Splide Basic HTML Example">
+{%- comment -%}
+  Photos use data-splide-lazy: Splide loads only the visible and neighbouring ones,
+  and the carousel itself starts when it gets near the screen (assets/js/about.js).
+  Tapping a photo opens the big version in SimpleLightbox.
+{%- endcomment %}
+<section class="splide awards" aria-label="Подяки від захисників">
   <div class="splide__track">
     <ul class="splide__list">
       {%- for image in site.static_files -%}
-        {%- capture path -%}images/awards/big/{%- endcapture -%}
-        {%- if image.path contains path -%}
+        {%- if image.path contains "images/awards/big/" %}
           <li class="splide__slide">
             <a href="{{ site.baseurl }}{{ image.path }}">
-              <img loading="lazy" src="{{ site.baseurl }}{{ image.path | replace: 'big', 'small'}}" alt="award_{{ image.basename }}"/>
+              <img data-splide-lazy="{{ site.baseurl }}{{ image.path | replace: '/big/', '/small/' }}" alt="Подяка від захисників">
             </a>
           </li>
         {%- endif -%}
-      {%- endfor -%}
+      {%- endfor %}
     </ul>
   </div>
 </section>
-<script type="text/javascript">
-  var lightbox = new PhotoSwipeLightbox({
-    gallery: '.splide__list',
-    children: 'a',
-    crop: false,
-    bgOpacity: 0.9,
-    zoom: false,
-    counter: false,
-    initialZoomLevel: 'fill',
-    secondaryZoomLevel: 'fill',
-    tapAction: 'close',
-    pswpModule: PhotoSwipe
-  });
-  lightbox.init();
-</script>
