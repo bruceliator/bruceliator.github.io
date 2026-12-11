@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {% include head-custom.html %}
     {% seo %}
     <meta name="theme-color" content="#263022">
     <meta name="format-detection" content="telephone=no" />
@@ -26,10 +25,6 @@
     <link rel="stylesheet" href="{{ '/assets/css/app.css?v=' | append: site.github.build_revision | relative_url }}">
 </head>
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PJK38QXJ"
-                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <a id="skip-to-content" href="#content">Перейти до змісту</a>
 
 <header class="topbar">

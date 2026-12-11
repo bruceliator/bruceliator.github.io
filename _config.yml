@@ -10,8 +10,7 @@ url: https://lastivka.in.ua
 locale: uk_UA
 
 # Build settings
-# The theme's own CSS is not used; it still provides normalize, the analytics
-# include and the {% seo %} tag.
+# The theme's own CSS is not used; it still provides normalize and the {% seo %} tag.
 theme: jekyll-theme-cayman
 
 # Serves pages as folders: contacts.html is published as /contacts/.
