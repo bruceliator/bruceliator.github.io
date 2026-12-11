@@ -1,65 +1,35 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that. If you find
-# yourself editing this file very often, consider using Jekyll's data files
-# feature for the data you need to update frequently.
-#
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
-#
-# If you need help with YAML syntax, here are some quick references for you:
-# https://learn-the-web.algonquindesign.ca/topics/markdown-yaml-cheat-sheet/#yaml
-# https://learnxinyminutes.com/docs/yaml/
-#
-# Site settings
-# These are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
+# Site settings: used by {% seo %} (page titles, link previews) and the templates.
+# `bundle exec jekyll serve` does not reload this file: restart it after a change.
 
 title: Волонтерське об'єднання «Lastivka»
-email: your-email@example.com
 description: >- # this means to ignore newlines until "baseurl:"
   Плетемо маскувальні сітки для ЗСУ та передаємо їх безкоштовно.
   Оберіть колір сітки під вашу місцевість.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: https://lastivka.in.ua
 locale: uk_UA
-twitter_username: jekyllrb
-github_username:  jekyll
-count_of_not_lazy_loaded_img: 2
 
 # Build settings
+# The theme's own CSS is not used; it still provides normalize and the {% seo %} tag.
 theme: jekyll-theme-cayman
-plugins:
-  - jekyll-feed
-  - jekyll-remote-theme
 
+# Serves pages as folders: contacts.html is published as /contacts/.
 permalink: /
 
 defaults:
   - scope:
       path: ""
     values:
-      image: https://bruceliator.github.io/assets/images/lastivka.jpg
+      image: /assets/images/lastivka.jpg # link preview picture in messengers
 
-# Exclude from processing.
-# The following items will not be processed, by default.
-# Any item listed under the `exclude:` key here will be automatically added to
-# the internal "default list".
-#
-# Excluded items can be processed by explicitly listing the directories or
-# their entries' file path in the `include:` list.
-#
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+# Files that are not part of the site (build tools, sources, docs).
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - gulpfile.js
+  - package.json
+  - package-lock.json
+  - node_modules/
+  - vendor/
+  - src/
